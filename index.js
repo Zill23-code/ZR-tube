@@ -3,7 +3,13 @@ function loadData (){
     .then((res)=> res.json())
     .then((data)=> displayCategories(data.categories))
 }
-
+function removeActiveClass (){
+  const activeButtons = document.getElementsByClassName('active')
+ for (let btn of activeButtons){
+  btn.classList.remove('active')
+ }
+ console.log(activeButtons);
+}
 function loadVideos (){
     fetch('https://openapi.programming-hero.com/api/phero-tube/videos')
     .then(response=> response.json())
@@ -18,6 +24,8 @@ const loadCategoriesVideos =(id)=>{
   fetch(url)
   .then(res=>res.json())
   .then(data=>{
+    removeActiveClass()
+    document.getElementById('btn-all').classList.add('active')
     const clickedButton = document.getElementById(`btn-${id}`)
     clickedButton.classList.add('active')
     console.log(clickedButton)
@@ -113,11 +121,47 @@ const displayVideos = (videos)=>{
                 </div>
               
             </div>
+            <button onclick=loadvideoDetails('${video.video_id}') class="btn btn-block">Show Details</button>
           </div>
     
     `
     videosContainer.appendChild(videoCard)
    })
+}
+const loadvideoDetails =(videoId)=>{
+  console.log(videoId)
+  const url =`
+  https://openapi.programming-hero.com/api/phero-tube/video/${videoId}
+  
+  `
+  fetch(url)
+  .then(res=>res.json())
+  .then(data=>showVideoDetails(data.video))
+
+}
+const showVideoDetails =(video)=>{
+  console.log(video)
+  document.getElementById('video_details').showModal();
+  const detailsContainer = document.getElementById('details-container')
+  detailsContainer.innerHTML= `
+  <h2>${video.title} </h2>
+
+  <div class="card bg-base-100 image-full  shadow-sm">
+  <figure>
+    <img
+      src="${video.thumbnail}" />
+  </figure>
+  <div class="card-body">
+    <h2 class="card-title">Card Title</h2>
+    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
+    <div class="card-actions justify-end">
+      <button class="btn btn-primary">Watch Now</button>
+    </div>
+  </div>
+</div>
+  
+  `
+
 }
 
 
